@@ -13,6 +13,8 @@ st.caption("Análisis interactivo basado en la Tarea 3 | Alexis Zorrilla Ruiz | 
 def cargar_datos():
     ruta = Path(__file__).with_name("datos.csv")
     df = pd.read_csv(ruta, low_memory=False)
+    # Conservar registros sin información del tipo de estación
+    df["Tipo de Estación"] = df["Tipo de Estación"].fillna("Sin información")
     df["Año_num"] = pd.to_numeric(df["Año"].astype(str).str.replace(",", "", regex=False), errors="coerce")
     for col in ["Días de excedencias", "Excedencias limite actual", "Representatividad Temporal"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
