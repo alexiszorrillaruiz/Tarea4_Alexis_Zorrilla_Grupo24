@@ -102,10 +102,44 @@ if len(pm10) >= 2 and len(pm25) >= 2 and pm10.var() > 0 and pm25.var() > 0:
 else:
     st.info("Se requieren al menos dos observaciones y variabilidad en ambos grupos PM10 y PM2.5 para calcular la prueba.")
 
-st.subheader("Conclusiones y limitaciones")
+st.subheader("¿Qué nos muestran los datos sobre la calidad del aire?")
+
 st.markdown("""
-- En la Tarea 3 se observó una asociación positiva fuerte (aproximadamente 0,85) entre excedencias del límite actual y días de excedencias.
-- También se identificaron valores atípicos y diferencias temporales en las mediciones.
-- Estas observaciones corresponden al análisis original; los resultados visuales de arriba cambian con los filtros.
-- Los datos faltantes, la cobertura desigual y las diferencias entre contaminantes limitan las comparaciones directas.
-""")
+### Relación entre las mediciones ambientales
+
+En el análisis original se identificó una correlación positiva de aproximadamente **0,85** entre las excedencias del límite actual y los días de excedencias.
+
+Esto significa que ambas variables tienden a aumentar juntas. Sin embargo, esta relación no demuestra que una sea la causa de la otra.
+
+### Valores poco habituales
+
+Se identificaron **6.018 valores atípicos** en los días de excedencias.
+
+Estos registros se alejan del comportamiento predominante, pero no necesariamente representan errores de medición ni episodios peligrosos de contaminación.
+
+### Comparación entre PM10 y PM2.5
+
+La prueba t de Welch realizada en la Tarea 3 encontró una diferencia estadísticamente significativa entre los promedios de días de excedencias de ambos grupos.
+
+Este resultado no demuestra por sí solo que la diferencia tenga una importancia ambiental determinada.
+
+### Evolución temporal
+
+Los días de excedencias presentan variaciones entre años.
+
+Sin embargo, estas diferencias pueden estar relacionadas con cambios en la cantidad de registros y la cobertura de las estaciones de monitoreo.
+
+Por tanto, no deben interpretarse automáticamente como mejoras o deterioros de la calidad del aire.
+
+### Limitaciones del análisis
+
+Los resultados deben interpretarse considerando:
+
+- Diferencias entre contaminantes.
+- Cobertura desigual de las estaciones.
+- Registros faltantes.
+- Presencia de valores atípicos.
+- Limitaciones de las comparaciones estadísticas.
+
+**Importante:** Los hallazgos numéricos mencionados corresponden al análisis original de la Tarea 3.
+Los gráficos e indicadores interactivos pueden cambiar según los filtros seleccionados.""")
